@@ -1,0 +1,29 @@
+{
+  "version": "4.1.1",
+  "publishedAt": "2026-12-04T13:00:10Z",
+  "notes": {
+    "zh": "洞察页新增自定义时间洞察；修复周期记账、分类与标签刷新及转账草稿丢失问题",
+    "zh-TW": "洞察頁新增自訂時間洞察；修復週期記帳、分類與標籤重新整理及轉帳草稿遺失問題",
+    "en": "Custom time insights on the Analytics tab, plus fixes for recurring bills, category and tag refresh, and transfer drafts"
+  },
+  "apk": {
+    "arm64-v8a": {
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.1.1/beecount-4.1.1.apk",
+      "size": 25531292
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.1.1/beecount-4.1.1-armeabi-v7a.apk",
+      "size": 26003074
+    },
+    "x86_64": {
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.1.1/beecount-4.1.1-x86_64.apk",
+      "size": 25693671
+    },
+    "universal": {
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.1.1/beecount-4.1.1-universal.apk",
+      "size": 55649061
+    }
+  },
+  "minSupportedVersion": "0.0.0",
+  "force": false
+}
