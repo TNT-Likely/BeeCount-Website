@@ -19,6 +19,8 @@ BeeCount supports CSV format for data import and export.
 - **Transaction data only** - Exports a CSV file
 - **Include attachments** - Exports a ZIP archive containing CSV and attachments folder
 
+From App 4.2.0, choose a ledger and export its transactions for all time, a selected month, or a custom date range. The transaction count updates to match the selected filters.
+
 ## Import Data
 
 ### Supported Formats

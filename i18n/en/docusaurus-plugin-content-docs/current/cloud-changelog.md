@@ -9,13 +9,22 @@ keywords: [BeeCount Cloud changelog, self-hosted cloud releases]
 
 Core releases and recent maintenance updates for self-hosted BeeCount Cloud. The App uses a separate version series; see the [App Changelog](./changelog.md).
 
-This page covers core releases from 1.0.0 through 1.11.0. Dates are GitHub Release publication dates in UTC. See [Cloud GitHub Releases](https://github.com/TNT-Likely/BeeCount-Cloud/releases) for all maintenance releases, full release notes, Docker images, and commits.
+This page covers core releases from 1.0.0 through 1.12.0. Dates are GitHub Release publication dates in UTC. See [Cloud GitHub Releases](https://github.com/TNT-Likely/BeeCount-Cloud/releases) for all maintenance releases, full release notes, Docker images, and commits.
 
 :::tip Upgrades and compatibility
 
 For features that require both products, upgrade Cloud before the App. Back up your data and review the [deployment and upgrade guide](./cloud-sync/beecount-cloud.md). The MCP URL change in 1.5.3 also requires client configuration updates.
 
 :::
+
+## 1.12.0 · 2026-12-20
+
+- **Parent categories and category sorting.** Web shows parent-category totals and can filter to transactions recorded directly in a parent. Recording category sorting can sync across devices.
+- **Tags on Cloud recurring rules.** Generated transactions include the tags selected in the rule.
+- **Current credit card statements.** Web shows the amount due and its breakdown and syncs the statement-day rule set in the App.
+- **Web transaction times and fixes.** Transaction times support seconds and follow the display preference. This release also fixes account balance rounding and a static file access issue.
+
+Upgrade to Cloud 1.12.0 before updating to App 4.2.0. Cloud supports App 4.0.0 or later, and App 4.1.1 can continue syncing. The official Docker image applies migration `0028_account_billing_day_rule` on startup. For source deployments, run `alembic upgrade head`.
 
 ## 1.11.0 · 2026-11-28
 

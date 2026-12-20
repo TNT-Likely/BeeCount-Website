@@ -13,6 +13,8 @@ Automatically record fixed income and expenses - ideal for salary, rent, subscri
 3. Fill in transaction details
 4. Set frequency and execution time
 
+From App 4.2.0, you can select tags when creating or editing a rule. Each new transaction generated from the rule includes those tags. Tags on Cloud recurring rules require Cloud 1.12.0.
+
 ## Frequency Types
 
 | Type | Description | Example |

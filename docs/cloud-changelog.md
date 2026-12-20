@@ -9,13 +9,22 @@ keywords: [BeeCount Cloud 更新日志, 自建云版本, BeeCount Cloud changelo
 
 查看 BeeCount Cloud 自建云的核心发布与近期维护记录。App 使用独立版本号，见 [App 更新日志](./changelog.md)。
 
-本页记录 1.0.0 至 1.11.0 的核心发布。日期取自 GitHub Release 的发布时间（UTC）。完整维护版、发布说明、Docker 镜像与提交记录见 [Cloud GitHub Releases](https://github.com/TNT-Likely/BeeCount-Cloud/releases)。
+本页记录 1.0.0 至 1.12.0 的核心发布。日期取自 GitHub Release 的发布时间（UTC）。完整维护版、发布说明、Docker 镜像与提交记录见 [Cloud GitHub Releases](https://github.com/TNT-Likely/BeeCount-Cloud/releases)。
 
 :::tip 升级与兼容
 
 涉及 App 配套能力时，先升级 Cloud，再升级 App；升级前备份数据，并查看 [部署与升级说明](./cloud-sync/beecount-cloud.md)。MCP 1.5.3 的连接地址变更需要客户端同步调整。
 
 :::
+
+## 1.12.0 · 2026-12-20
+
+- **一级分类与分类排序**。Web 支持一级分类汇总并筛选直属流水，记账分类排序偏好可跨设备同步。
+- **云端周期规则可预设标签**。规则生成的账单会带上预设标签。
+- **信用卡本期账单**。Web 显示本期应还明细，并同步 App 中设置的账单日归属规则。
+- **Web 交易时间与显示修复**。交易时间支持到秒并跟随显示偏好，修复账户余额尾差与静态资源访问安全问题。
+
+建议先升级 Cloud 1.12.0，再升级配套 App 4.2.0。Cloud 要求 App 4.0.0 或更新版本，App 4.1.1 可继续同步。官方 Docker 镜像启动时执行迁移 `0028_account_billing_day_rule`。源码部署请执行 `alembic upgrade head`。
 
 ## 1.11.0 · 2026-11-28
 

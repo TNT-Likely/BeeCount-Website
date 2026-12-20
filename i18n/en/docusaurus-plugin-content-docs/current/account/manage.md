@@ -54,6 +54,10 @@ Credit card accounts support additional features:
 - **Payment countdown** - Shows days until payment due, with color-coded urgency alerts
 - **Quick repayment** - One-tap to record a repayment (transfer to credit card)
 
+### Current Statement
+
+In App 4.2.0, credit card details show the billing period, amount due, and how it was calculated. For each card, choose whether purchases on the statement day count toward the current or next cycle. Cloud 1.12.0 displays the current statement on Web and syncs that preference.
+
 ### Current Debt and Overpayments
 
 Starting with **App 3.9.0**, choose Current Debt or Overpayment when editing a credit card, and enter a positive amount:

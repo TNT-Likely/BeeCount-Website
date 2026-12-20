@@ -13,6 +13,14 @@ View the BeeCount App's release history. The self-hosted Cloud uses a separate v
 
 All version details, release notes, and download links are available on the GitHub Releases page.
 
+## 4.2.0 highlights
+
+- **Record directly in parent categories.** Select a parent when recording, then view its own transactions or totals including subcategories. Sort categories by frequency or most recent use. See [Category Management](./features/category.md).
+- **Tags on recurring bills.** Choose tags when editing a rule, and each generated transaction will include them. See [Recurring Bills](./record/recurring.md).
+- **CSV export by ledger and date range.** Choose a ledger, a month, or a custom date range before exporting transactions. See [Import & Export](./record/import-export.md).
+- **Current credit card statements.** See the amount due, billing period, and breakdown in account details. Choose which cycle includes purchases made on the statement day. See [Account Management](./account/manage.md).
+- **APK update reminders.** If you installed the APK directly, you can see update notifications on Home and download the update. Self-hosted users can upgrade to [Cloud 1.12.0](./cloud-changelog.md) before updating the App.
+
 ## 4.1.0 highlights
 
 - **Upgraded 4.x AI Ledger Assistant**: resumes conversations per ledger with multi-turn queries, period reviews, inline transaction evidence, and confirm/undo before recording. See [AI Chat](./ai/chat.md).
