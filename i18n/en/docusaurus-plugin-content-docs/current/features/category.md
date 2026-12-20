@@ -31,9 +31,11 @@ Create parent-child category structures like:
   - Dinner
   - Takeout
 
+Starting in App 4.2.0, you can record directly in a parent category. Its details show the transactions recorded there and totals that include subcategories.
+
 ## Category Sorting
 
-Long-press and drag categories to reorder them, placing frequently used ones at the top.
+In Category Management, long-press and drag categories to reorder them. From App 4.2.0, the recording page can also sort by frequency or most recent use. The recording sort preference can sync across devices with Cloud 1.12.0.
 
 ## Category Migration
 

@@ -1,27 +1,27 @@
 {
-  "version": "4.1.1",
-  "publishedAt": "2026-12-04T13:00:10Z",
+  "version": "4.2.0",
+  "publishedAt": "2026-12-20T09:58:49Z",
   "notes": {
-    "zh": "洞察页新增自定义时间洞察；修复周期记账、分类与标签刷新及转账草稿丢失问题",
-    "zh-TW": "洞察頁新增自訂時間洞察；修復週期記帳、分類與標籤重新整理及轉帳草稿遺失問題",
-    "en": "Custom time insights on the Analytics tab, plus fixes for recurring bills, category and tag refresh, and transfer drafts"
+    "zh": "支持一级分类直接记账、周期账单标签、按账本和时段导出 CSV，以及信用卡本期账单明细。",
+    "zh-TW": "支援一級分類直接記帳、週期帳單標籤、按帳本和時段匯出 CSV，以及信用卡本期帳單明細。",
+    "en": "Record in parent categories, tag recurring bills, export CSV by ledger and date, and see current credit card statements."
   },
   "apk": {
     "arm64-v8a": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.1.1/beecount-4.1.1.apk",
-      "size": 25531292
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0.apk",
+      "size": 25632787
     },
     "armeabi-v7a": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.1.1/beecount-4.1.1-armeabi-v7a.apk",
-      "size": 26003074
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0-armeabi-v7a.apk",
+      "size": 26112378
     },
     "x86_64": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.1.1/beecount-4.1.1-x86_64.apk",
-      "size": 25693671
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0-x86_64.apk",
+      "size": 25798295
     },
     "universal": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.1.1/beecount-4.1.1-universal.apk",
-      "size": 55649061
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0-universal.apk",
+      "size": 55964485
     }
   },
   "minSupportedVersion": "0.0.0",

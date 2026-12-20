@@ -240,6 +240,7 @@ Database migration runs automatically. `data/` is untouched.
 Starting with **App 4.1.0** and **Cloud 1.11.0**, both sides check version compatibility automatically:
 
 - **Upgrade Cloud before updating the App**, and back up `./data/` before upgrading.
+- **App 4.2.0** recommends **Cloud 1.12.0** and requires **Cloud 1.10.0** or later. **Cloud 1.12.0** recommends **App 4.2.0** and requires **App 4.0.0** or later.
 - If Cloud is below the recommended version, the App shows a gentle upgrade reminder while continuing to sync normally.
 - If either side is below the required minimum, the App pauses cloud sync to protect your data (local bookkeeping, browsing, and export remain fully available). After upgrading, tap **Recheck** in **Me → Cloud Sync** to resume immediately.
 
