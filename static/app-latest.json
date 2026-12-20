@@ -1,6 +1,6 @@
 {
   "version": "4.2.0",
-  "publishedAt": "2026-12-20T09:58:49Z",
+  "publishedAt": "2026-12-20T11:03:37Z",
   "notes": {
     "zh": "支持一级分类直接记账、周期账单标签、按账本和时段导出 CSV，以及信用卡本期账单明细。",
     "zh-TW": "支援一級分類直接記帳、週期帳單標籤、按帳本和時段匯出 CSV，以及信用卡本期帳單明細。",
@@ -9,19 +9,19 @@
   "apk": {
     "arm64-v8a": {
       "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0.apk",
-      "size": 25632787
+      "size": 25633416
     },
     "armeabi-v7a": {
       "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0-armeabi-v7a.apk",
-      "size": 26112378
+      "size": 26113196
     },
     "x86_64": {
       "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0-x86_64.apk",
-      "size": 25798295
+      "size": 25798623
     },
     "universal": {
       "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0-universal.apk",
-      "size": 55964485
+      "size": 55966259
     }
   },
   "minSupportedVersion": "0.0.0",
