@@ -182,8 +182,15 @@ if(sp){
               html: `<a href="https://assets.beejz.com" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.875rem 1rem; background: rgba(255, 154, 60, 0.08); border: 1px solid rgba(255, 154, 60, 0.2); border-radius: 10px; text-decoration: none; margin-top: 0.5rem;">
                 <span style="font-size: 1.75rem; line-height: 1;">💼</span>
                 <span>
-                  <span style="display: block; font-weight: 600; color: #FF9A3C; margin-bottom: 0.25rem;">蜜蜂家当 BeeAssets</span>
-                  <span style="display: block; font-size: 0.8em; color: rgba(255,255,255,0.6); line-height: 1.4;">个人资产管理工具<br/>多账户 · 多币种 · 净值追踪</span>
+                  <span style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; font-weight: 600; color: #FF9A3C; margin-bottom: 0.25rem;">
+                    <span class="footer-i18n-zh">蜜蜂家当 BeeAssets</span>
+                    <span class="footer-i18n-en">BeeAssets</span>
+                    <span style="font-size: 0.7em; font-weight: 600; padding: 0.1rem 0.4rem; border-radius: 999px; background: rgba(255, 154, 60, 0.18); border: 1px solid rgba(255, 154, 60, 0.35); color: #FF9A3C; line-height: 1.2;">
+                      <span class="footer-i18n-zh">开源</span><span class="footer-i18n-en">Open Source</span>
+                    </span>
+                  </span>
+                  <span class="footer-i18n-zh" style="display: block; font-size: 0.8em; color: rgba(255,255,255,0.6); line-height: 1.4;">开源个人资产管理工具<br/>多币种 · 本地加密 · 净值追踪</span>
+                  <span class="footer-i18n-en" style="display: block; font-size: 0.8em; color: rgba(255,255,255,0.6); line-height: 1.4;">Open-source personal asset tracker<br/>Multi-currency · Local encrypted · Net worth</span>
                 </span>
               </a>`,
             },
