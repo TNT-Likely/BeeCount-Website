@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📱 移动端 App 问题 / Mobile App Issues
+    url: https://github.com/TNT-Likely/BeeCount/issues
+    about: 蜜蜂记账 iOS / Android 客户端的 Bug 报告与功能建议请前往主仓库。For BeeCount mobile app bugs and feature requests, please file at the main BeeCount repo.
+  - name: ☁️ 云同步服务端问题 / Cloud Backend Issues
+    url: https://github.com/TNT-Likely/BeeCount-Cloud/issues
+    about: BeeCount Cloud 自建服务端、同步接口与 Web 控制台问题请前往 Cloud 仓库。For BeeCount Cloud backend, sync API, and Web console issues, please file at the Cloud repo.
+  - name: 💬 讨论区 / Discussions
+    url: https://github.com/TNT-Likely/BeeCount/discussions
+    about: 使用交流、经验分享与非文档/非站点问题欢迎前往 Discussions。For usage questions, tips, and general discussions, please use Discussions.
+  - name: 🌐 蜜蜂记账官网 / BeeCount Website
+    url: https://count.beejz.com
+    about: 访问蜜蜂记账官方文档站点。Visit the official BeeCount documentation site.
