@@ -6,9 +6,9 @@ keywords: [BeeCount widgets, home screen widget, expense tracker widget, quick a
 
 # Home Screen Widgets
 
-**8 content types and 14 size variants** on both iOS and Android, including medium Spending Rhythm and small Record Bee Trail added in v3.8.3.
+**8 content types and 14 size variants** on both iOS and Android.
 
-Pin your books to the home screen — see today's spending, your net worth trend, and what's left of the budget without opening the app. Want to record something? Tap a category button on the widget and jump straight into the record screen.
+Pin your books to the home screen — see today's spending, your net worth trend, and what's left of the budget without opening the app. Want to record something? Tap a widget to jump straight into the record screen.
 
 ![Home widget lineup](/img/widgets-showcase-en.png)
 
@@ -16,14 +16,14 @@ Pin your books to the home screen — see today's spending, your net worth trend
 
 | Widget | Sizes | Shows | Tap action |
 |------|------|------|------|
-| Overview | S · M | Today's expense, this month's expense / income | Opens the transactions page |
-| Net assets | S · M · L | Net worth and trend line; large adds total assets / liabilities and account details | Opens the assets page |
-| Quick add | S · M | Frequent category buttons + "Add"; medium fills the card with a 2×4 grid of 7 category shortcuts (v3.7.2) | Category buttons open the record screen **with that category preselected** |
-| Budget | S · M | Monthly budget used % / remaining | Opens the budget page |
-| Recent transactions | M · L | Latest records | Tap a row to open **that transaction's detail** |
-| Dashboard | L | Monthly overview + trend + recent records + quick add, all in one | Each block jumps to its matching page |
+| Overview | S · M | Today's and this month's expense / income | Small opens transactions; Medium taps left for expense, right for income |
+| Net assets | S · M · L | Net worth and 30-day trend; Medium/Large add total assets/liabilities ratio bars, Large adds account balances | Opens the assets overview |
+| Quick add | S · M | Frequent categories reference + "Add expense" CTA; Medium shows up to 7 categories and auto-fills the grid | Opens the expense record screen |
+| Budget | S · M | Monthly budget ring and remaining amount; Medium adds days left and category budgets / spending share | Opens budget management |
+| Recent transactions | M · L | Latest 3 (Medium) or 6 (Large) transactions | Opens the transactions list |
+| Dashboard | L | Monthly expense/income + net worth trend + latest 2 transactions + bottom "Add expense" button | Top area opens transactions; bottom button opens expense recording |
 | Spending Rhythm | M | Spending heatmap for the last 30 days and a comparison of the latest seven days with the previous seven | Opens statistics |
-| Record Bee Trail | S | Recorded-day honeycomb, current streak, and recorded-day percentage over the last 28 days | Opens transactions |
+| Record Bee Trail | S | Recorded-day honeycomb, current streak, and 28-day completion bar | Opens recording to light up today's hex |
 
 ## Spending Rhythm and Record Bee Trail
 
@@ -37,9 +37,9 @@ Both widgets use calendar-day records from the current ledger. Their 30/28-day w
 
 **iOS**: long-press an empty spot on the home screen → tap "+" in the top corner (or "Edit → Add Widget") → search "BeeCount" → swipe to pick a style and size → Add.
 
-**Android**: long-press an empty spot on the home screen → choose "Widgets" → find "BeeCount" → press and drag the one you want onto the screen.
+**Android**: long-press an empty spot on the home screen → choose "Widgets" → find "BeeCount" → press and drag the one you want onto the screen. On Xiaomi HyperOS / MIUI, if BeeCount does not appear on the first tab, tap "All" in the top right and scroll to "Android widgets".
 
-Every widget shows a **real preview with its name** (bilingual) in the picker — what you see is what you get.
+Every widget shows a **real preview with its name** (Simplified Chinese, Traditional Chinese, and English, in both light and dark modes) with a crisp 1dp border so cards stay clearly visible against light wallpapers and white picker sheets. You can also preview all 8 widget types in-app under **Me → Personalization → Home Widgets** (with wallpaper / pure white backdrop toggle).
 
 ## Stays in sync with the app
 
