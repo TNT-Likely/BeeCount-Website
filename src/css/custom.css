@@ -245,3 +245,11 @@ html[data-bee-embed] .theme-doc-version-badge,
 html[data-bee-embed] .theme-last-updated {
   display: none !important;
 }
+
+/* 页脚自定义 HTML 卡片按站点语言切换中英文 */
+html[lang='en'] .footer-i18n-zh {
+  display: none !important;
+}
+html:not([lang='en']) .footer-i18n-en {
+  display: none !important;
+}
