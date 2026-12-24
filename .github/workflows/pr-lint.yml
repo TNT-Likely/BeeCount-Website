@@ -1,0 +1,229 @@
+name: PR Lint
+
+# 外部 PR 基础规范检查（安全模式：pull_request_target + actions/github-script，
+# 不 checkout fork 代码、不执行 PR 代码、不做 shell 插值）。
+# 仅面向外部贡献者（跳过草稿、Bot 及维护者/协作者），在发现问题或提示时发/更新一条
+# 幂等中文评论；全部通过且无提示时自动清理评论。
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: pr-lint-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate PR metadata & changed files
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (!pr) return;
+
+            if (pr.draft) {
+              core.info('skip lint: draft PR');
+              return;
+            }
+
+            const authorLogin = pr.user?.login || '';
+            if (pr.user?.type === 'Bot' || /\[bot\]$/i.test(authorLogin)) {
+              core.info(`skip lint: bot author=${authorLogin}`);
+              return;
+            }
+
+            if (['OWNER', 'MEMBER', 'COLLABORATOR'].includes(pr.author_association)) {
+              core.info(`skip lint: author_association=${pr.author_association}`);
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            const pull_number = pr.number;
+            const title = (pr.title || '').trim();
+            const body = (pr.body || '').trim();
+            const bodyNoComments = body.replace(/<!--[\s\S]*?-->/g, '');
+
+            const errors = [];
+            const warnings = [];
+
+            // 1. 标题校验：中文 Conventional Commits（docs/feat/fix/style/refactor/chore），无句末标点
+            const TITLE_RE = /^(docs|feat|fix|style|refactor|chore)(\([a-z0-9._/-]+\))?: (.+)$/;
+            const titleMatch = title.match(TITLE_RE);
+            if (!titleMatch) {
+              errors.push(
+                '**PR 标题格式不符合规范**：请使用中文 Conventional Commits（支持类型：`docs`、`feat`、`fix`、`style`、`refactor`、`chore`，如 `docs: 补充自部署 FAQ 说明`、`fix(search): 修复站内搜索样式`）。'
+              );
+            } else {
+              const subject = titleMatch[3].trim();
+              if (!/[\u4e00-\u9fff]/.test(subject)) {
+                errors.push(
+                  '**PR 标题描述需使用中文**：冒号后的主题说明请包含中文（如 `docs: 更新云同步配置文档`）。'
+                );
+              }
+              if (/[。.!！?？]$/.test(subject)) {
+                errors.push(
+                  '**PR 标题末尾请不要加标点**：请去掉标题结尾的句号、感叹号或问号。'
+                );
+              }
+            }
+
+            // 2. 描述非空校验（剔除注释、自测清单章节、标题与复选框后 >= 10 有效字符）
+            const SELF_CHECK_HEADING_RE = /^(#{1,3})\s+.*(?:自测|检查|Self-?check|Checklist)/i;
+            const descLines = [];
+            let inSelfCheck = false;
+            let selfCheckLevel = 0;
+
+            for (const line of bodyNoComments.split(/\r?\n/)) {
+              const headingMatch = line.match(/^(#{1,6})\s+/);
+              if (headingMatch) {
+                const level = headingMatch[1].length;
+                if (SELF_CHECK_HEADING_RE.test(line)) {
+                  inSelfCheck = true;
+                  selfCheckLevel = level;
+                  continue;
+                }
+                if (inSelfCheck && level <= selfCheckLevel) {
+                  inSelfCheck = false;
+                  selfCheckLevel = 0;
+                }
+              }
+              if (!inSelfCheck) {
+                descLines.push(line);
+              }
+            }
+
+            const meaningfulDesc = descLines
+              .join('\n')
+              .replace(/^\s*#{1,6}\s+.*$/gm, '')
+              .replace(/^\s*[-*+]\s*\[[ xX]\].*$/gm, '')
+              .replace(/^\s*[-*_]{3,}\s*$/gm, '')
+              .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, '')
+              .replace(/^\s*(?:[-*+]|\d+\.)\s*$/gm, '')
+              .replace(/\s+/g, '')
+              .trim();
+
+            if (meaningfulDesc.length < 10) {
+              errors.push(
+                '**变更说明过短**：请在「变更说明」中简要写明改动内容与目的（去除模板标题、注释和复选框后需不少于 10 个有效字符）。'
+              );
+            }
+
+            // 3. 变更文件检查：禁止提交 RAG 索引产物；docs/ 改动未同步英文文档时给出友好提示
+            const files = await github.paginate(
+              github.rest.pulls.listFiles,
+              { owner, repo, pull_number, per_page: 100 },
+            );
+            const filenames = files.map(f => f.filename || '').filter(Boolean);
+
+            const badRagFiles = filenames.filter(f => /^data\/docs-index\..*\.sqlite$/i.test(f));
+            if (badRagFiles.length > 0) {
+              errors.push(
+                `**请不要提交自动生成的 RAG 索引文件**（检测到 ${badRagFiles.map(f => `\`${f}\``).join('、')}），CI 会在合入后自动重建，请将其从本次 PR 中移除。`
+              );
+            }
+
+            const EN_DOCS_PREFIX = 'i18n/en/docusaurus-plugin-content-docs/current/';
+            const changedSet = new Set(filenames);
+            const docsFiles = filenames.filter(f => f.startsWith('docs/'));
+            const missingEnMirrors = docsFiles.filter(f => {
+              const rel = f.slice('docs/'.length);
+              return !changedSet.has(`${EN_DOCS_PREFIX}${rel}`);
+            });
+
+            if (missingEnMirrors.length > 0) {
+              const preview = missingEnMirrors
+                .slice(0, 5)
+                .map(f => `\`${f}\``)
+                .join('、');
+              const suffix = missingEnMirrors.length > 5
+                ? ` 等 ${missingEnMirrors.length} 个文件`
+                : '';
+              warnings.push(
+                `检测到修改了中文文档 ${preview}${suffix}，但尚未同步更新对应的英文文档（\`${EN_DOCS_PREFIX}...\`）。若本次为双语内容更新，建议一并补充英文版（若仅为中文勘误可忽略，此项不阻塞检查通过）。`
+              );
+            }
+
+            // 4. 幂等处理评论（尊重维护者 TNT-Likely 已提交的正式 Review）
+            const MARKER = '<!-- beecount-pr-lint-bot -->';
+            const existingComments = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number: pull_number, per_page: 100 },
+            );
+            const botComment = existingComments.find(c => (c.body || '').includes(MARKER));
+
+            if (errors.length === 0 && warnings.length === 0) {
+              if (botComment) {
+                await github.rest.issues.deleteComment({
+                  owner, repo, comment_id: botComment.id,
+                });
+              }
+              core.info('pr lint passed');
+              return;
+            }
+
+            const reviews = await github.paginate(
+              github.rest.pulls.listReviews,
+              { owner, repo, pull_number, per_page: 100 },
+            );
+            const hasMaintainerReview = reviews.some(r =>
+              (r.user?.login || '').toLowerCase() === 'tnt-likely' &&
+              ['APPROVED', 'CHANGES_REQUESTED', 'COMMENTED'].includes((r.state || '').toUpperCase())
+            );
+
+            if (hasMaintainerReview) {
+              core.info(
+                `skip lint comment: TNT-Likely already submitted a formal review (errors=${errors.length}, warnings=${warnings.length})`
+              );
+              return;
+            }
+
+            const lines = [MARKER];
+            if (errors.length > 0) {
+              lines.push(
+                '感谢提交 PR！以下基础规范项还需完善：',
+                '',
+                ...errors.map(e => `- ❌ ${e}`),
+              );
+              if (warnings.length > 0) {
+                lines.push(
+                  '',
+                  '另外有一条友好提示（不阻塞检查通过）：',
+                  ...warnings.map(w => `- 💡 ${w}`),
+                );
+              }
+              lines.push(
+                '',
+                '直接编辑 PR 标题 / 正文或推送新提交后，检查会自动重新运行；全部通过且无待提醒事项时本评论会自动清理。',
+              );
+            } else {
+              lines.push(
+                '感谢提交 PR！基础规范检查已通过，补充以下友好提示（不阻塞检查通过）：',
+                '',
+                ...warnings.map(w => `- 💡 ${w}`),
+              );
+            }
+            lines.push('', '> 🤖 自动分析，未人工复核');
+
+            const commentBody = lines.join('\n');
+            if (botComment) {
+              await github.rest.issues.updateComment({
+                owner, repo, comment_id: botComment.id, body: commentBody,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: pull_number, body: commentBody,
+              });
+            }
+
+            if (errors.length > 0) {
+              core.setFailed(`pr lint found ${errors.length} problem(s)`);
+            } else {
+              core.info(`pr lint passed with ${warnings.length} advisory note(s)`);
+            }

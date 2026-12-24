@@ -1,0 +1,61 @@
+name: "📖 文档问题与改进 / Documentation Issue & Update"
+description: 反馈官网文档错误、缺失、过期内容或中英翻译问题 / Report doc errors, missing/outdated content, or translation issues
+title: "[Doc] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮助改进蜜蜂记账文档！本模板仅用于**官网文档内容**（[count.beejz.com](https://count.beejz.com)）。
+        - 移动端 App 问题请提交到 [TNT-Likely/BeeCount](https://github.com/TNT-Likely/BeeCount/issues)
+        - 云同步服务端 / Web 控制台问题请提交到 [TNT-Likely/BeeCount-Cloud](https://github.com/TNT-Likely/BeeCount-Cloud/issues)
+
+        Thanks for helping improve the BeeCount docs! This form is for **documentation content only** — please file App issues in [BeeCount](https://github.com/TNT-Likely/BeeCount/issues) and Cloud issues in [BeeCount-Cloud](https://github.com/TNT-Likely/BeeCount-Cloud/issues).
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: 问题类型 / Issue Type
+      options:
+        - 文档错误或与最新版本不符 / Inaccurate or outdated content
+        - 文档内容缺失 / Missing documentation
+        - 英文翻译或中英内容不同步 / Translation or zh/en mismatch
+        - 错别字、格式或失效链接 / Typo, formatting, or broken link
+        - 其他文档改进建议 / Other documentation suggestion
+    validations:
+      required: true
+
+  - type: input
+    id: page_url
+    attributes:
+      label: 页面链接或文档路径 / Page URL or Doc Path
+      description: 填写官网页面 URL 或仓库内文件路径 / Provide the site URL or file path in this repo
+      placeholder: "例如 / e.g. https://count.beejz.com/docs/cloud-sync/overview 或 docs/cloud-sync/overview.md"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: locale
+    attributes:
+      label: 涉及语言 / Language
+      options:
+        - 中文 (zh)
+        - English (en)
+        - 中英双语 (Both zh & en)
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 问题描述与修改建议 / Description & Suggested Update
+      description: 说明哪里有误、缺失或需要补充，以及期望如何修改 / Describe what is wrong, missing, or outdated, and how it should be updated
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: 参与贡献（可选）/ Contribution (Optional)
+      options:
+        - label: 我愿意直接提交 PR 修改该文档 / I am willing to submit a PR for this documentation update

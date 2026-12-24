@@ -1,0 +1,59 @@
+name: "🐛 官网缺陷与优化 / Website Bug & Improvement"
+description: 报告官网页面渲染、搜索、构建、样式或交互问题，或提出站点优化建议 / Report website rendering, search, build, styling, or UX issues, or suggest improvements
+title: "[Site] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本模板仅用于**蜜蜂记账官网站点**（Docusaurus 页面、站内搜索、构建与 RAG 索引脚本）。
+        - 移动端 App 问题请提交到 [TNT-Likely/BeeCount](https://github.com/TNT-Likely/BeeCount/issues)
+        - 云同步服务端 / Web 控制台问题请提交到 [TNT-Likely/BeeCount-Cloud](https://github.com/TNT-Likely/BeeCount-Cloud/issues)
+
+        This form is for the **BeeCount Website** only (Docusaurus pages, search, build, and RAG index tooling). Please file App issues in [BeeCount](https://github.com/TNT-Likely/BeeCount/issues) and Cloud issues in [BeeCount-Cloud](https://github.com/TNT-Likely/BeeCount-Cloud/issues).
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 类别 / Category
+      options:
+        - 页面展示、排版或暗色模式样式问题 / Visual, layout, or dark-mode bug
+        - 导航、链接跳转或站内搜索异常 / Navigation, link, or local search issue
+        - 中英多语言切换异常 / i18n locale switching issue
+        - 本地构建（pnpm build）或 RAG 索引脚本问题 / Build or RAG index script issue
+        - 官网功能或体验优化建议 / Website improvement suggestion
+    validations:
+      required: true
+
+  - type: input
+    id: page_url
+    attributes:
+      label: 受影响的页面或命令 / Affected URL or Command
+      placeholder: "例如 / e.g. https://count.beejz.com/ 或 pnpm build"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 现象描述与复现步骤 / Description & Steps to Reproduce
+      description: 写明具体现象及复现方式；如为优化建议，请说明场景与期望效果 / Describe the bug and how to reproduce it (or the scenario and proposal for improvements)
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为（可选）/ Expected Behavior (Optional)
+
+  - type: input
+    id: environment
+    attributes:
+      label: 浏览器与设备环境（可选）/ Browser & Device (Optional)
+      placeholder: "例如 / e.g. Chrome 131 / macOS 15 / iPhone Safari / Node 20"
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图或报错信息（可选）/ Screenshots or Error Output (Optional)
+      description: 可直接粘贴截图或终端报错日志 / Paste screenshots or terminal logs here
