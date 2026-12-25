@@ -1,0 +1,158 @@
+name: Issue Lint
+
+# Issue 质量检查 —— 在社区 Issue 提交/编辑时执行秒级基础门槛校验：
+#   - 标题长度 < 14 字符（含 [Docs]/[Bug]/[Feature] 前缀）→ 提示补充
+#   - 标题仅有模板前缀或空词（bug/help/问题/求助）→ 提示补充
+#   - 正文去除模板前置勾选、_No response_ 与空占位后 < 40 字符 → 提示补充
+# 维护者/协作者/Bot 在 Job 顶层直接跳过（0 Runner 消耗）。
+# 发现缺项时打 `needs-info` 标签并发布/更新唯一一条幂等提示评论（不产生无意义的红灯失败邮件）。
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  issues: write
+
+concurrency:
+  group: issue-lint-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    if: >-
+      github.event.issue.state == 'open' &&
+      github.event.issue.author_association != 'OWNER' &&
+      github.event.issue.author_association != 'MEMBER' &&
+      github.event.issue.author_association != 'COLLABORATOR' &&
+      github.event.issue.user.type != 'Bot' &&
+      !endsWith(github.event.issue.user.login, '[bot]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate title & body
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const eventIssue = context.payload.issue;
+            if (!eventIssue) return;
+
+            const { owner, repo } = context.repo;
+            const issue_number = eventIssue.number;
+
+            const { data: issue } = await github.rest.issues.get({
+              owner,
+              repo,
+              issue_number,
+            });
+            if (issue.pull_request || issue.state !== 'open') {
+              core.info('skip lint: not an open issue');
+              return;
+            }
+
+            const assoc = issue.author_association || '';
+            const login = (issue.user && issue.user.login) || '';
+            if (['OWNER', 'MEMBER', 'COLLABORATOR'].includes(assoc)) {
+              core.info(`skip lint: author_association=${assoc}`);
+              return;
+            }
+            if ((issue.user && issue.user.type === 'Bot') || /\[bot\]$/i.test(login)) {
+              core.info(`skip lint: bot user (${login})`);
+              return;
+            }
+
+            const title = (issue.title || '').trim();
+            const body = (issue.body || '').trim();
+            const problems = [];
+
+            if (title.length < 14) {
+              problems.push({
+                zh: '❌ **标题太短**：至少 14 个字符（含 `[Docs]` / `[Bug]` / `[Feature]` 前缀），请写清楚具体问题。',
+                en: '❌ **Title too short**: at least 14 chars (including `[Docs]` / `[Bug]` / `[Feature]` prefix). Be specific.',
+              });
+            }
+
+            const vaguePatterns = [
+              /^(?:\[[^\]]*\]\s*)+$/,
+              /^\[[^\]]*\]\s*(bug|help|docs|问题|求助|疑问|issue|hi|hello)\s*\.?\??\s*$/i,
+              /^(bug|help|docs|问题|求助|疑问|求帮忙|有问题|hi|hello)\s*\.?\??\s*$/i,
+              /^\?+$/,
+              /^!+$/,
+            ];
+            if (vaguePatterns.some(p => p.test(title))) {
+              problems.push({
+                zh: '❌ **标题过于模糊或缺少内容**：仅包含模板前缀或「bug / help / 问题」等空词。请用一句话描述具体文档或官网问题。',
+                en: '❌ **Title is too vague or missing**: only contains the template prefix or generic words like "bug / help". Use a one-sentence description.',
+              });
+            }
+
+            const strippedBody = body
+              .replace(/<!--[\s\S]*?-->/g, '')
+              .replace(/```[a-z0-9_-]*\s*```/gi, '')
+              .replace(/_No response_/gi, '')
+              .replace(/^\s*#{1,6}\s+.*$/gm, '')
+              .replace(/^\s*[-*+]\s*\[[ xX]\][^\n]*$/gm, '')
+              .replace(/^\s*[0-9]+\.\s*$/gm, '')
+              .replace(/^\s*[-*+]\s*$/gm, '')
+              .replace(/\s+/g, '')
+              .trim();
+
+            if (strippedBody.length < 40) {
+              problems.push({
+                zh: '❌ **正文内容过少**：请补充相关页面链接、问题描述与期望修改，一句话无法定位。',
+                en: '❌ **Body too short**: please provide the affected page URL, details, and expected update.',
+              });
+            }
+
+            const MARKER = '<!-- beecount-issue-lint-bot -->';
+            const existing = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number, per_page: 100 },
+            );
+            const botComments = existing.filter(c => (c.body || '').includes(MARKER));
+            const botComment = botComments[0];
+
+            if (problems.length === 0) {
+              for (const c of botComments) {
+                await github.rest.issues.deleteComment({
+                  owner, repo, comment_id: c.id,
+                });
+              }
+              try {
+                await github.rest.issues.removeLabel({
+                  owner, repo, issue_number, name: 'needs-info',
+                });
+              } catch (e) {
+                if (e.status !== 404) throw e;
+              }
+              await core.summary.addRaw('### ✅ Issue Lint 通过\n\n标题与正文均达到基础信息门槛。\n').write();
+              core.info('issue lint passed');
+              return;
+            }
+
+            const lines = [
+              MARKER,
+              '👋 感谢提交 Issue！但以下基础信息还需完善后才能帮你处理 · Thanks for filing! Please address:',
+              '',
+              ...problems.map(p => `- ${p.zh}\n  ${p.en}`),
+              '',
+              '请点击页面右上角 `Edit` 编辑标题/正文，补充完善后会自动重新校验。',
+              'Edit this issue to re-run the check automatically.',
+              '',
+              '> 🤖 自动分析，未人工复核',
+            ];
+            const commentBody = lines.join('\n');
+
+            if (botComment) {
+              await github.rest.issues.updateComment({
+                owner, repo, comment_id: botComment.id, body: commentBody,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number, body: commentBody,
+              });
+            }
+
+            await github.rest.issues.addLabels({
+              owner, repo, issue_number, labels: ['needs-info'],
+            });
+            await core.summary.addRaw(`### ⚠️ Issue Lint 发现 ${problems.length} 项待补充\n\n${commentBody}\n`).write();
+            core.warning(`issue lint found ${problems.length} problem(s); labeled needs-info.`);
