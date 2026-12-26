@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
@@ -8,40 +8,6 @@ import Translate, {translate} from '@docusaurus/Translate';
 
 import styles from './index.module.css';
 import BusinessCooperation from '../components/BusinessCooperation';
-
-// 滚动显示/隐藏导航栏
-function useScrollNavbar() {
-  useEffect(() => {
-    const navbar = document.querySelector('.navbar') as HTMLElement;
-    if (!navbar) return;
-
-    // 初始完全隐藏
-    navbar.style.display = 'none';
-
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const viewportHeight = window.innerHeight;
-
-      // 滚动超过 80% 第一屏高度时显示导航栏
-      if (scrollY > viewportHeight * 0.8) {
-        navbar.style.display = '';
-        navbar.style.opacity = '1';
-      } else {
-        navbar.style.display = 'none';
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // 初始检查
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      // 恢复导航栏
-      navbar.style.display = '';
-      navbar.style.opacity = '';
-    };
-  }, []);
-}
 
 // 视频弹窗组件
 function VideoModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
@@ -620,21 +586,41 @@ function DonateSection() {
 }
 
 export default function Home(): JSX.Element {
-  useScrollNavbar();
+  const layoutRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const layout = layoutRef.current;
+    if (!layout) return;
+
+    const updateNavbar = () => {
+      layout.classList.toggle(styles.homeNavbarVisible, window.scrollY > window.innerHeight * 0.8);
+    };
+
+    window.addEventListener('scroll', updateNavbar, {passive: true});
+    window.addEventListener('resize', updateNavbar);
+    updateNavbar();
+
+    return () => {
+      window.removeEventListener('scroll', updateNavbar);
+      window.removeEventListener('resize', updateNavbar);
+    };
+  }, []);
 
   return (
-    <Layout
-      title={translate({id: 'homepage.seo.title', message: '蜜蜂记账 - 简洁安全的个人记账工具'})}
-      description={translate({id: 'homepage.seo.description', message: '蜜蜂记账是一款开源免费的个人记账应用，支持 iOS 和 Android。简洁易用，数据安全，支持多种云同步方式。'})}
-      wrapperClassName={styles.homeWrapper}>
-      <HeroSection />
-      <main>
-        <FeaturesSection />
-        <ProductPreviewSection />
-        <CommunitySection />
-        <BusinessCooperation />
-        <DonateSection />
-      </main>
-    </Layout>
+    <div className={styles.homeLayout} ref={layoutRef}>
+      <Layout
+        title={translate({id: 'homepage.seo.title', message: '蜜蜂记账 - 简洁安全的个人记账工具'})}
+        description={translate({id: 'homepage.seo.description', message: '蜜蜂记账是一款开源免费的个人记账应用，支持 iOS 和 Android。简洁易用，数据安全，支持多种云同步方式。'})}
+        wrapperClassName={styles.homeWrapper}>
+        <HeroSection />
+        <main>
+          <FeaturesSection />
+          <ProductPreviewSection />
+          <CommunitySection />
+          <BusinessCooperation />
+          <DonateSection />
+        </main>
+      </Layout>
+    </div>
   );
 }
