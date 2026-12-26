@@ -2,33 +2,25 @@
    BeeCount 首页样式 - 现代酷炫设计
    ========================================== */
 
+/* 在静态 HTML 中限定导航样式，同时保留主题布局的盒模型。 */
+.homeLayout {
+  display: contents;
+}
+
 /* 首页样式重置 */
 .homeWrapper {
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
 
-.homeWrapper :global(.main-wrapper) {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
+/* 导航出现时覆盖页面，避免改变内容位置或滚动阈值。 */
+.homeLayout > :global(.theme-layout-navbar) {
+  position: fixed;
+  inset: 0 0 auto;
 }
 
-/* 导航栏样式 - 首页默认隐藏，滚动后显示 */
-.homeWrapper :global(.navbar) {
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  background: rgba(0, 0, 0, 0.95) !important;
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(248, 201, 28, 0.2);
-  box-shadow: none !important;
-}
-
-[data-theme='light'] .homeWrapper :global(.navbar) {
-  background: rgba(255, 255, 255, 0.98) !important;
-  border-bottom: 1px solid rgba(248, 201, 28, 0.3);
+.homeLayout:not(.homeNavbarVisible) > :global(.theme-layout-navbar):not(:global(.navbar-sidebar--show)) {
+  display: none;
 }
 
 /* ==========================================
