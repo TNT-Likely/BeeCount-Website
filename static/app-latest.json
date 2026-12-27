@@ -1,27 +1,27 @@
 {
-  "version": "4.2.0",
-  "publishedAt": "2026-12-20T11:03:37Z",
+  "version": "4.3.0",
+  "publishedAt": "2026-12-27T11:28:24Z",
   "notes": {
-    "zh": "支持一级分类直接记账、周期账单标签、按账本和时段导出 CSV，以及信用卡本期账单明细。",
-    "zh-TW": "支援一級分類直接記帳、週期帳單標籤、按帳本和時段匯出 CSV，以及信用卡本期帳單明細。",
-    "en": "Record in parent categories, tag recurring bills, export CSV by ledger and date, and see current credit card statements."
+    "zh": "新增离线 3D 年度回顾四章、跨年邀请和播放器配乐，并优化账户、端侧 AI、桌面小组件与同步体验。",
+    "zh-TW": "新增離線 3D 年度回顧四章、跨年邀請和播放器配樂，並優化帳戶、端側 AI、桌面小工具與同步體驗。",
+    "en": "Added a four-chapter offline 3D annual review, cross-year invitations, player music, and improvements to accounts, on-device AI, widgets, and sync."
   },
   "apk": {
     "arm64-v8a": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0.apk",
-      "size": 25633416
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.0/beecount-4.3.0.apk",
+      "size": 28225213
     },
     "armeabi-v7a": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0-armeabi-v7a.apk",
-      "size": 26113196
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.0/beecount-4.3.0-armeabi-v7a.apk",
+      "size": 28762240
     },
     "x86_64": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0-x86_64.apk",
-      "size": 25798623
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.0/beecount-4.3.0-x86_64.apk",
+      "size": 28383485
     },
     "universal": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.2.0/beecount-4.2.0-universal.apk",
-      "size": 55966259
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.0/beecount-4.3.0-universal.apk",
+      "size": 59623048
     }
   },
   "minSupportedVersion": "0.0.0",

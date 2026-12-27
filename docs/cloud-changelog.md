@@ -9,13 +9,21 @@ keywords: [BeeCount Cloud 更新日志, 自建云版本, BeeCount Cloud changelo
 
 查看 BeeCount Cloud 自建云的核心发布与近期维护记录。App 使用独立版本号，见 [App 更新日志](./changelog.md)。
 
-本页记录 1.0.0 至 1.12.0 的核心发布。日期取自 GitHub Release 的发布时间（UTC）。完整维护版、发布说明、Docker 镜像与提交记录见 [Cloud GitHub Releases](https://github.com/TNT-Likely/BeeCount-Cloud/releases)。
+本页记录 1.0.0 至 1.13.0 的核心发布。日期取自 GitHub Release 的发布时间（UTC）。完整维护版、发布说明、Docker 镜像与提交记录见 [Cloud GitHub Releases](https://github.com/TNT-Likely/BeeCount-Cloud/releases)。
 
 :::tip 升级与兼容
 
 涉及 App 配套能力时，先升级 Cloud，再升级 App；升级前备份数据，并查看 [部署与升级说明](./cloud-sync/beecount-cloud.md)。MCP 1.5.3 的连接地址变更需要客户端同步调整。
 
 :::
+
+## 1.13.0 · 2026-12-27
+
+- **沉浸式年度报告**。网页端内置离线 3D 年度回顾，支持跨年邀请、章节导航、首帧加载遮罩和本地播放器配乐。
+- **四个年度章节**。加入里程碑、七日星系、结余山脉和四季来信，数据按当前用户有权限访问的账本生成。
+- **账户与同步修复**。统一账户体系和流水视图，补充周期支出明细，并修复分类、币种、共享权限和同步边界问题。
+
+升级前请备份数据库、附件和配置。官方镜像为 `sunxiao0721/beecount-cloud:1.13.0`，源码部署请执行 `alembic upgrade head`。配套 App 用户请先升级 Cloud 1.13.0，再升级 App 4.3.0。完整说明见 [Cloud 1.13.0 Release](https://github.com/TNT-Likely/BeeCount-Cloud/releases/tag/1.13.0)。
 
 ## 1.12.0 · 2026-12-20
 
