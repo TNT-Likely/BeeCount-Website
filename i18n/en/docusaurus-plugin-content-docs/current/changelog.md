@@ -13,6 +13,14 @@ View the BeeCount App's release history. The self-hosted Cloud uses a separate v
 
 All version details, release notes, and download links are available on the GitHub Releases page.
 
+## 4.3.0 · 2026-12-27
+
+- **A Year in Orbit offline 3D annual review.** Added four interactive chapters — milestones, weekly galaxy, balance ridge, and four seasons letters — generated from the current ledger’s local annual data.
+- **Cross-year invitation and player experience.** Annual reports can invite you after the year ends. Music starts after the first frame is ready, mute choices persist, and the white loading flash is fixed.
+- **Accounts, AI, and sync improvements.** Improved account and asset views, widgets, on-device AI, local model downloads, multi-image recording, and pending tasks.
+
+Self-hosted users should upgrade to [Cloud 1.13.0](./cloud-changelog.md) before updating the App. See the [App 4.3.0 Release](https://github.com/TNT-Likely/BeeCount/releases/tag/4.3.0) for full notes and downloads.
+
 ## 4.2.0 highlights
 
 - **Record directly in parent categories.** Select a parent when recording, then view its own transactions or totals including subcategories. Sort categories by frequency or most recent use. See [Category Management](./features/category.md).
