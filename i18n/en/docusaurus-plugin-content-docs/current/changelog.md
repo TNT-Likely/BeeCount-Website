@@ -13,11 +13,18 @@ View the BeeCount App's release history. The self-hosted Cloud uses a separate v
 
 All version details, release notes, and download links are available on the GitHub Releases page.
 
+## 4.3.1 · 2026-12-27
+
+- **On-device AI in release builds.** Official Android and iOS packages now include the local text, image-understanding, and speech bridges. Open AI Settings to download models and select on-device capabilities.
+- **Opt-in downloads with verification.** Model weights are still downloaded only after the user starts a download. Hugging Face and ModelScope sources can be switched, and downloaded files are integrity-checked.
+
+See the [App 4.3.1 Release](https://github.com/TNT-Likely/BeeCount/releases/tag/4.3.1) for full notes and downloads.
+
 ## 4.3.0 · 2026-12-27
 
 - **A Year in Orbit offline 3D annual review.** Added four interactive chapters — milestones, weekly galaxy, balance ridge, and four seasons letters — generated from the current ledger’s local annual data.
 - **Cross-year invitation and player experience.** Annual reports can invite you after the year ends. Music starts after the first frame is ready, mute choices persist, and the white loading flash is fixed.
-- **Accounts, AI, and sync improvements.** Improved account and asset views, widgets, on-device AI, local model downloads, multi-image recording, and pending tasks.
+- **Accounts, AI, and sync improvements.** Improved account and asset views, widgets, on-device AI, multi-image recording, and pending tasks.
 
 Self-hosted users should upgrade to [Cloud 1.13.0](./cloud-changelog.md) before updating the App. See the [App 4.3.0 Release](https://github.com/TNT-Likely/BeeCount/releases/tag/4.3.0) for full notes and downloads.
 
