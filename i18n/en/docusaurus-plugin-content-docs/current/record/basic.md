@@ -45,6 +45,23 @@ Since **App 3.8.6**, you can copy a transaction from the home page list:
 
 The original transaction stays unchanged. Cancelling creates no record. Images from the original entry are not copied; add receipts for the new transaction separately.
 
+## Move to Another Ledger
+
+Since **App 4.1.0**, a transaction recorded in the wrong ledger can be moved to another ledger instead of being deleted and entered again. The edit form has no ledger field; use **Move to ledger** to change ledgers. Transactions can only move between **personal ledgers with the same base currency** (set on the ledger's edit page).
+
+- **Single transaction**: long-press an expense, income or transfer on the home page and choose **Move to ledger**.
+- **Transaction details**: long-press it, choose **Bill details**, then tap **Move to ledger** below the Copy / Edit buttons.
+- **In bulk**: tap **Batch** in the top-right corner of the All transactions card on the home page, select the transactions to move (or **Select All**), then tap **Move to ledger** in the bottom bar.
+
+After you choose the destination ledger and confirm, the date, amount, category, accounts, tags, attachments and the "Exclude from income/expense" / "Exclude from budget" flags are all kept.
+
+**Move to ledger** is missing or unavailable in these cases:
+
+- **The two ledgers use different base currencies**: ledgers with a different base currency do not appear in the destination list.
+- **The ledger is a [shared ledger](../shared-ledger.md)**: shared ledgers do not support moving transactions yet.
+- **Sync uses iCloud, WebDAV, S3 or Supabase**: only local mode (no cloud sync) and [BeeCount Cloud](../cloud-sync/beecount-cloud.md) support moving.
+- **A self-hosted BeeCount Cloud is older than 1.10.0**: upgrade Cloud first. With cloud sync, both ledgers must finish syncing before the move.
+
 ## Transaction Receipt Images
 
 Starting with **App 3.9.0**, turn an expense, income or transfer into a receipt image:
