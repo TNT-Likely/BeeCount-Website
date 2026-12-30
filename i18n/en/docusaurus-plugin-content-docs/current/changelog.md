@@ -13,6 +13,14 @@ View the BeeCount App's release history. The self-hosted Cloud uses a separate v
 
 All version details, release notes, and download links are available on the GitHub Releases page.
 
+## 4.3.2 · 2026-12-30
+
+- **AI provider catalog, per-scenario routing, and background chat continuity.** Built-in major provider presets and official icons, model discovery, per-scenario model routing with thinking controls, and chat generation that keeps running after leaving the screen.
+- **Annual report & 3D star map sharing upgrades.** Share previews now zoom edge-to-edge with double-tap fit-width; the in-app 3D annual review shows amounts by default, stamps a centered scannable QR code on the star map, and opens a single dark preview dialog for one-tap save or share.
+- **GitHub community honor sync and bug fixes.** Added cross-device sync for GitHub read-only tokens and community honor profiles via BeeCount Cloud, plus fixes for annual report month-start-day refresh, account category stats refresh, missing income badges on dual-default accounts, CSV note line breaks, and shortcut registration under unsupported system locales.
+
+Self-hosted users should upgrade to [Cloud 1.13.1](./cloud-changelog.md) before updating the App. See the [App 4.3.2 Release](https://github.com/TNT-Likely/BeeCount/releases/tag/4.3.2) for full notes and downloads.
+
 ## 4.3.1 · 2026-12-27
 
 - **On-device AI in release builds.** Official Android and iOS packages now include the local text, image-understanding, and speech bridges. Open AI Settings to download models and select on-device capabilities.

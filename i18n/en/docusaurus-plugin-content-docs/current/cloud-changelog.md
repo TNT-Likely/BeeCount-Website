@@ -9,13 +9,21 @@ keywords: [BeeCount Cloud changelog, self-hosted cloud releases]
 
 Core releases and recent maintenance updates for self-hosted BeeCount Cloud. The App uses a separate version series; see the [App Changelog](./changelog.md).
 
-This page covers core releases from 1.0.0 through 1.13.0. Dates are GitHub Release publication dates in UTC. See [Cloud GitHub Releases](https://github.com/TNT-Likely/BeeCount-Cloud/releases) for all maintenance releases, full release notes, Docker images, and commits.
+This page covers core releases from 1.0.0 through 1.13.1. Dates are GitHub Release publication dates in UTC. See [Cloud GitHub Releases](https://github.com/TNT-Likely/BeeCount-Cloud/releases) for all maintenance releases, full release notes, Docker images, and commits.
 
 :::tip Upgrades and compatibility
 
 For features that require both products, upgrade Cloud before the App. Back up your data and review the [deployment and upgrade guide](./cloud-sync/beecount-cloud.md). The MCP URL change in 1.5.3 also requires client configuration updates.
 
 :::
+
+## 1.13.1 · 2026-12-30
+
+- **Major AI provider presets and per-scenario routing.** Added 11 OpenAI-compatible provider presets with official icons, model discovery with capability metadata sync, per-scenario model routing, and thinking mode settings synced with the App, plus an optional `AI_DOMESTIC_ONLY` switch (disabled by default).
+- **GitHub community honors and read-only token sync.** Web verifies contributor and supporter status directly from the browser, shows honor rings and badges on avatars, and syncs read-only tokens and community profiles with the App.
+- **Web appearance cleanup.** Removed mobile-only skin controls from Web settings while preserving App skin preferences when editing other profile options.
+
+Back up your database, attachments, and configuration before upgrading. The official image is `sunxiao0721/beecount-cloud:1.13.1` and includes migration `0031_github_community` (applied automatically on Docker startup; source deployments should run `alembic upgrade head`). Upgrade Cloud 1.13.1 before App 4.3.2. See the [Cloud 1.13.1 Release](https://github.com/TNT-Likely/BeeCount-Cloud/releases/tag/1.13.1) for full notes.
 
 ## 1.13.0 · 2026-12-27
 
