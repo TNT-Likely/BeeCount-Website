@@ -1,27 +1,27 @@
 {
-  "version": "4.3.1",
-  "publishedAt": "2026-12-27T13:27:11Z",
+  "version": "4.3.2",
+  "publishedAt": "2026-12-30T10:54:31Z",
   "notes": {
-    "zh": "正式包启用本地 AI 下载，新增四章离线 3D 年度回顾，并优化跨年邀请、播放器配乐和同步体验。",
-    "zh-TW": "正式包啟用本地 AI 下載，新增四章離線 3D 年度回顧，並優化跨年邀請、播放器配樂和同步體驗。",
-    "en": "Enabled on-device AI downloads in release builds, added the four-chapter offline 3D annual review, and improved invitations, player music, and sync."
+    "zh": "升级 AI 服务商目录、分场景路由与聊天离页保活，优化年度账单缩放与 3D 星图居中二维码分享，并支持 GitHub 社区荣誉双端同步与多项修复。",
+    "zh-TW": "升級 AI 服務商目錄、分場景路由與聊天離頁保活，優化年度帳單縮放與 3D 星圖置中 QR Code 分享，並支援 GitHub 社群榮譽雙端同步與多項修正。",
+    "en": "Upgraded AI provider presets, per-scenario routing, and background chat continuity; improved annual share zoom, 3D star map QR sharing, GitHub honor sync, and bug fixes."
   },
   "apk": {
     "arm64-v8a": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.1/beecount-4.3.1.apk",
-      "size": 42861964
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.2/beecount-4.3.2.apk",
+      "size": 43145429
     },
     "armeabi-v7a": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.1/beecount-4.3.1-armeabi-v7a.apk",
-      "size": 28846708
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.2/beecount-4.3.2-armeabi-v7a.apk",
+      "size": 29144670
     },
     "x86_64": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.1/beecount-4.3.1-x86_64.apk",
-      "size": 28463767
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.2/beecount-4.3.2-x86_64.apk",
+      "size": 28743360
     },
     "universal": {
-      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.1/beecount-4.3.1-universal.apk",
-      "size": 74348703
+      "url": "https://github.com/TNT-Likely/BeeCount/releases/download/4.3.2/beecount-4.3.2-universal.apk",
+      "size": 75190943
     }
   },
   "minSupportedVersion": "0.0.0",

@@ -9,13 +9,21 @@ keywords: [BeeCount Cloud 更新日志, 自建云版本, BeeCount Cloud changelo
 
 查看 BeeCount Cloud 自建云的核心发布与近期维护记录。App 使用独立版本号，见 [App 更新日志](./changelog.md)。
 
-本页记录 1.0.0 至 1.13.0 的核心发布。日期取自 GitHub Release 的发布时间（UTC）。完整维护版、发布说明、Docker 镜像与提交记录见 [Cloud GitHub Releases](https://github.com/TNT-Likely/BeeCount-Cloud/releases)。
+本页记录 1.0.0 至 1.13.1 的核心发布。日期取自 GitHub Release 的发布时间（UTC）。完整维护版、发布说明、Docker 镜像与提交记录见 [Cloud GitHub Releases](https://github.com/TNT-Likely/BeeCount-Cloud/releases)。
 
 :::tip 升级与兼容
 
 涉及 App 配套能力时，先升级 Cloud，再升级 App；升级前备份数据，并查看 [部署与升级说明](./cloud-sync/beecount-cloud.md)。MCP 1.5.3 的连接地址变更需要客户端同步调整。
 
 :::
+
+## 1.13.1 · 2026-12-30
+
+- **主流 AI 服务商与分场景路由**。内置 11 家标准 OpenAI 协议服务商预设与官方图标，支持模型检索、能力元数据同步、分场景模型选择与思考模式设置（并与 App 双端同步），新增可选区域开关 `AI_DOMESTIC_ONLY`（默认关闭）。
+- **GitHub 社区荣誉与只读令牌双端同步**。支持 Web 端浏览器直连核验社区贡献与支持者身份，在顶栏和个人资料展示荣誉光环与徽章，并与 App 双向同步只读令牌与社区档案。
+- **Web 外观设置整理**。移除 Web 端移动端专属皮肤开关，保存其他偏好时透传保留 App 端皮肤配置。
+
+升级前请备份数据库、附件和配置。官方镜像为 `sunxiao0721/beecount-cloud:1.13.1`，包含 `0031_github_community` 迁移（Docker 启动自动执行，源码部署请运行 `alembic upgrade head`）。配套 App 用户请先升级 Cloud 1.13.1，再升级 App 4.3.2。完整说明见 [Cloud 1.13.1 Release](https://github.com/TNT-Likely/BeeCount-Cloud/releases/tag/1.13.1)。
 
 ## 1.13.0 · 2026-12-27
 
